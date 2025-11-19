@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rainha do Pastel — Catálogo e chat via WhatsApp. Combos de pastéis, bebidas e delivery.">
+  <title>Rainha do Pastel 👑 — Catálogo & Chat</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Added SEO + PWA metadata (safe to keep relative paths) -->
+  <meta name="description" content="Peça pelo WhatsApp. Combos de pastéis, bebidas e delivery.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rainha do Pastel">
+  <meta property="og:title" content="Rainha do Pastel 👑 — Catálogo & Chat">
+  <meta property="og:description" content="Peça pelo WhatsApp. Combos de pastéis, bebidas e delivery.">
+  <meta property="og:image" content="./assets/avatar.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="./assets/avatar.png">
+  <script>
+    // Quick text normalization to fix legacy encoding issues
+    (function(){
+      const map = new Map([
+        ['Catǭlogo','Catálogo'],
+        ['Cardǭpio','Cardápio'],
+        ['PastǸis','Pastéis'],
+        ['atǸ','até'],
+        ['Rǭpido','Rápido'],
+        ['�Y\'\'','👑'],
+        ['�?"','—'],
+        ['mǭx.','máx.'],
+        ['m�n.','mín.']
+      ]);
+      function fix(s){
+        if (!s) return s;
+        let out = s;
+        map.forEach((v,k)=>{ out = out.split(k).join(v); });
+        return out;
+      }
+      try {
+        document.title = fix(document.title);
+        // Fix plain text in elements
+        Array.from(document.querySelectorAll('body, body *')).forEach(el => {
+          if (el.childNodes && el.childNodes.length){
+            el.childNodes.forEach(n => { if (n.nodeType === 3) n.nodeValue = fix(n.nodeValue); });
+          }
+          // Fix common attributes
+          ['alt','title','aria-label','data-name'].forEach(attr => {
+            if (el.hasAttribute && el.hasAttribute(attr)) el.setAttribute(attr, fix(el.getAttribute(attr)));
+          });
+        });
+      } catch {}
+    })();
+  </script>
+</head>
+<body data-whatsapp="5594992993138">
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <span class="brand-title">RAINHA DO PASTEL 👑</span>
+      <span class="brand-headline">Rápido, crocante e feito na hora</span>
+    </div>
+    <a href="#catalogo" class="btn btn-outline btn-header">Ver Cardápio</a>
+  </header>
+
+  <!-- PRODUCT GRID -->
+  <main id="catalogo" class="container" role="main">
+    <section class="intro">
+      <h1>Catálogo & Chat</h1>
+      <p>Escolha seus sabores favoritos e confirme pelo WhatsApp.</p>
+    </section>
+
+    <section class="hero-spotlight" aria-label="Destaque da Rainha">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Crocância em destaque</p>
+          <h2>Combo Crocante do Dia</h2>
+          <p>Três pastéis grandes e dois sabores à escolha para chegar quentinho na sua porta.</p>
+          <div class="hero-meta">
+            <strong>R$ 36,00</strong>
+            <span class="muted">Meio a meio liberado · pronto em 30 min</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="#menu-combos" class="btn btn-outline hero-link">Ver combos favoritos</a>
+          <button class="btn btn-whatsapp" id="hero-order">Pedir pelo WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-category" id="menu-combos" aria-label="Combos">
+      <div class="category-header">
+        <div>
+          <p class="eyebrow">Combos Rainha</p>
+          <h2>Escolha o tamanho certo para a fome</h2>
+        </div>
+        <div class="category-tags">
+          <span class="tag">Meio a meio liberado</span>
+          <span class="tag">Entrega quente</span>
+        </div>
+      </div>
+      <div class="grid combos-grid">
+      <!-- Combo 3 Pastéis Grandes – R$36 -->
+      <article class="card" data-id="combo3" data-name="Combo 3 Pastéis Grandes" data-price="36" data-maxflavors="2">
+        <div class="card-img ph" aria-hidden="true"></div>
+        <img class="card-img real" data-img src="assets/imagens/combo3.jpg" alt="Combo 3 Pastéis Grandes" loading="lazy">
+        <div class="card-body">
+          <h3>Combo 3 Pastéis Grandes</h3>
+          <div class="price">R$ 36,00</div>
+          <p class="muted">Escolha até 2 sabores (meio a meio)</p>
+          <div class="flavors" aria-label="Sabores">
+            <button class="chip" data-flavor="Carne">Carne</button>
+            <button class="chip" data-flavor="Queijo">Queijo</button>
+            <button class="chip" data-flavor="Presunto">Presunto</button>
+            <button class="chip" data-flavor="Misto">Misto</button>
+            <button class="chip" data-flavor="Frango">Frango</button>
+            <button class="chip" data-flavor="Gueroba">Gueroba</button>
+          </div>
+          <div class="selection-hint" data-flavor-status>Selecione até 2 sabores</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-add">Adicionar ao pedido</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Combo 4 Pastéis Redondos - R$20 -->
+      <article class="card" data-id="combo4red" data-name="Combo 4 Pastéis Redondos" data-price="20" data-maxflavors="2">
+        <div class="card-img ph" aria-hidden="true"></div>
+        <img class="card-img real" data-img src="assets/imagens/combo_redondos.jpg" alt="Combo 4 Pastéis Redondos" loading="lazy">
+        <div class="card-body">
+          <h3>Combo 4 Pastéis Redondos</h3>
+          <div class="price">R$ 20,00</div>
+          <p class="muted">Escolha até 2 sabores (meio a meio)</p>
+          <div class="flavors" aria-label="Sabores">
+            <button class="chip" data-flavor="Carne">Carne</button>
+            <button class="chip" data-flavor="Queijo">Queijo</button>
+            <button class="chip" data-flavor="Presunto">Presunto</button>
+            <button class="chip" data-flavor="Misto">Misto</button>
+            <button class="chip" data-flavor="Frango">Frango</button>
+            <button class="chip" data-flavor="Gueroba">Gueroba</button>
+          </div>
+          <div class="selection-hint" data-flavor-status>Selecione até 2 sabores</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-add">Adicionar ao pedido</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Combo 4 Pastéis Quadrados - R$20 -->
+      <article class="card" data-id="combo4quad" data-name="Combo 4 Pastéis Quadrados" data-price="20" data-maxflavors="2">
+        <div class="card-img ph" aria-hidden="true"></div>
+        <img class="card-img real" data-img src="assets/imagens/combo_quadrados.jpg" alt="Combo 4 Pastéis Quadrados" loading="lazy">
+        <div class="card-body">
+          <h3>Combo 4 Pastéis Quadrados</h3>
+          <div class="price">R$ 25,00</div>
+          <p class="muted">Escolha até 2 sabores (meio a meio)</p>
+          <div class="flavors" aria-label="Sabores">
+            <button class="chip" data-flavor="Carne">Carne</button>
+            <button class="chip" data-flavor="Queijo">Queijo</button>
+            <button class="chip" data-flavor="Presunto">Presunto</button>
+            <button class="chip" data-flavor="Misto">Misto</button>
+            <button class="chip" data-flavor="Frango">Frango</button>
+            <button class="chip" data-flavor="Gueroba">Gueroba</button>
+          </div>
+          <div class="selection-hint" data-flavor-status>Selecione até 2 sabores</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-add">Adicionar ao pedido</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Combo 10 Mini Pastéis - R$20 -->
+      <article class="card" data-id="combo10mini" data-name="Combo 10 Mini Pastéis" data-price="20" data-maxflavors="2">
+        <div class="card-img ph" aria-hidden="true"></div>
+        <img class="card-img real" data-img src="assets/imagens/combo_minis.jpg" alt="Combo 10 Mini Pastéis" loading="lazy">
+        <div class="card-body">
+          <h3>Combo 10 Mini Pastéis</h3>
+          <div class="price">R$ 25,00</div>
+          <p class="muted">Escolha até 2 sabores (meio a meio)</p>
+          <div class="flavors" aria-label="Sabores">
+            <button class="chip" data-flavor="Carne">Carne</button>
+            <button class="chip" data-flavor="Queijo">Queijo</button>
+            <button class="chip" data-flavor="Presunto">Presunto</button>
+            <button class="chip" data-flavor="Misto">Misto</button>
+            <button class="chip" data-flavor="Frango">Frango</button>
+            <button class="chip" data-flavor="Gueroba">Gueroba</button>
+          </div>
+          <div class="selection-hint" data-flavor-status>Selecione até 2 sabores</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-add">Adicionar ao pedido</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pastel Individual -->
+      <article class="card" data-id="pastel1" data-name="Pastel Individual" data-price="15" data-maxflavors="2">
+        <div class="card-img ph" aria-hidden="true"></div>
+        <img class="card-img real" data-img src="assets/imagens/pastel_unidade.jpg" alt="Pastel Individual" loading="lazy">
+        <div class="card-body">
+          <h3>Pastel Individual</h3>
+          <div class="price">R$ 15,00</div>
+          <p class="muted">Escolha até 2 sabores (meio a meio)</p>
+          <div class="flavors" aria-label="Sabores">
+            <button class="chip" data-flavor="Carne">Carne</button>
+            <button class="chip" data-flavor="Queijo">Queijo</button>
+            <button class="chip" data-flavor="Presunto">Presunto</button>
+            <button class="chip" data-flavor="Misto">Misto</button>
+            <button class="chip" data-flavor="Frango">Frango</button>
+            <button class="chip" data-flavor="Gueroba">Gueroba</button>
+          </div>
+          <div class="selection-hint" data-flavor-status>Selecione até 2 sabores</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-add">Adicionar ao pedido</button>
+          </div>
+        </div>
+      </article>
+
+      </div>
+    </section>
+
+    <section class="menu-category" id="menu-bebidas" aria-label="Bebidas">
+      <div class="category-header">
+        <div>
+          <p class="eyebrow">Bebidas geladas</p>
+          <h2>Feche o pedido com um refresco</h2>
+        </div>
+        <div class="category-tags">
+          <span class="tag">Gelada na medida</span>
+          <span class="tag">Pronta para levar</span>
+        </div>
+      </div>
+      <div class="grid beverage-grid">
+        <!-- Bebida: Guaranazinho 200ml -->
+        <article class="card" data-category="bebida" data-id="bebida1" data-name="Guaranazinho 200ml" data-price="3" data-maxflavors="0">
+          <div class="card-img ph" aria-hidden="true"></div>
+          <img class="card-img real" data-img src="assets/imagens/guarana.jpg" alt="Guaranazinho 200ml" loading="lazy">
+          <div class="card-body">
+            <h3>Guaranazinho 200ml</h3>
+            <div class="price">R$ 3,00</div>
+            <p class="muted">Bebida gelada</p>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-add">Adicionar ao pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bebida: Coca-Cola 220ml -->
+        <article class="card" data-category="bebida" data-id="bebida2" data-name="Coca-Cola 220ml" data-price="5" data-maxflavors="0">
+          <div class="card-img ph" aria-hidden="true"></div>
+          <img class="card-img real" data-img src="assets/imagens/coca.jpg" alt="Coca-Cola 220ml" loading="lazy">
+          <div class="card-body">
+            <h3>Coca-Cola 220ml</h3>
+            <div class="price">R$ 5,00</div>
+            <p class="muted">Bebida gelada</p>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-add">Adicionar ao pedido</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Resumo do pedido -->
+    <section class="summary" aria-labelledby="resumo-title">
+      <h2 id="resumo-title">Resumo do Pedido</h2>
+      <div class="summary-list" id="summary-list"></div>
+      <div class="summary-suggestion" id="suggestion-box">
+        <div>
+          <p class="suggestion-title">Sugestão inteligente</p>
+          <p class="suggestion-text" id="suggestion-text">Nada no carrinho ainda? Comece por um combo crocante.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="suggestion-action">Adicionar sugestão</button>
+      </div>
+
+      <div class="delivery">
+        <label class="toggle">
+          <input type="checkbox" id="delivery-toggle">
+          <span>Entrega (mín. R$3)</span>
+        </label>
+        <label class="fee" for="delivery-fee">
+          Taxa: R$ <input type="number" id="delivery-fee" min="3" step="0.5" value="3" disabled>
+        </label>
+      </div>
+
+      <div class="totals">
+        <div>Subtotal <strong id="subtotal">R$ 0,00</strong></div>
+        <div>Entrega <strong id="delivery">R$ 0,00</strong></div>
+        <div class="total">Total <strong id="total">R$ 0,00</strong></div>
+      </div>
+
+      <div class="summary-actions">
+        <button id="btn-whats" class="btn btn-whatsapp" disabled>Confirmar e Enviar via WhatsApp</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHAT FLOATING BUTTON -->
+  <button class="chat-fab" id="chat-fab" aria-label="Abrir chat Rainha do Pastel">
+    <span class="fab-ring"></span>
+    <img src="assets/avatar.png" alt="Rainha do Pastel" class="fab-avatar">
+  </button>
+
+  <!-- Balão de dica -->
+  <div id="chat-bubble" role="status" aria-live="polite">
+    <span>Fale com a Rainha no WhatsApp 👑</span>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Runtime adjustments: remove flavor 'Gueroba' and rename Guaranazinho -->
+  <script>
+    (function(){
+      function onReady(fn){
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+        else fn();
+      }
+      onReady(function(){
+        // Text fixes: remove "Chat" and correct accents
+        try {
+          document.title = 'Rainha do Pastel — Catálogo';
+          // Update meta descriptions (there may be duplicates)
+          document.querySelectorAll('meta[name="description"]').forEach(function(m){
+            m.setAttribute('content','Peça pelo WhatsApp. Combos de pastéis, bebidas e delivery.');
+          });
+          var ogTitle = document.querySelector('meta[property="og:title"]');
+          if (ogTitle) ogTitle.setAttribute('content','Rainha do Pastel — Catálogo');
+          var ogDesc = document.querySelector('meta[property="og:description"]');
+          if (ogDesc) ogDesc.setAttribute('content','Peça pelo WhatsApp. Combos de pastéis, bebidas e delivery.');
+
+          var brandTitle = document.querySelector('.brand-title');
+          if (brandTitle) brandTitle.textContent = 'RAINHA DO PASTEL';
+          var brandHeadline = document.querySelector('.brand-headline');
+          if (brandHeadline) brandHeadline.textContent = 'Rápido, crocante e feito na hora';
+          var headerBtn = document.querySelector('.btn-header');
+          if (headerBtn) headerBtn.textContent = 'Ver Cardápio';
+          var h1 = document.querySelector('.intro h1');
+          if (h1) h1.textContent = 'Catálogo';
+        } catch (e) { /* noop */ }
+        // Remove flavor buttons for 'Gueroba'
+        document.querySelectorAll('button.chip[data-flavor="Gueroba"]').forEach(function(el){ el.remove(); });
+
+        // Rename beverage card bebida1 to 'Guaranazinho'
+        var card = document.querySelector('article.card[data-id="bebida1"]');
+        if (card){
+          card.setAttribute('data-name','Guaranazinho');
+          var h3 = card.querySelector('h3'); if (h3) h3.textContent = 'Guaranazinho';
+          var img = card.querySelector('img[alt]'); if (img) img.alt = 'Guaranazinho';
+        }
+      });
+    })();
+  </script>
+
+  <!-- JS FUNCTIONS -->
+  <script src="script.js"></script>
+</body>
+</html>
